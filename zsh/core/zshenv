@@ -18,15 +18,26 @@ export ZSH_CONFIG_ROOT ZSH STARSHIP_CONFIG
 export EDITOR VISUAL COLORTERM
 
 # Non-login children (skhd's `zsh -c`, tmux panes, IDE terminals) never read
-# zprofile, so append the tool dirs here. Appending keeps caller PATH priority.
+# zprofile, so add the tool dirs here. Homebrew goes ahead of the system dirs
+# only (macOS's /usr/bin/python3 is 3.9, too old for Mason's python tools), so
+# a caller's venv/shims earlier in PATH keep priority. No system dir: append.
 typeset -U path PATH
-for _zsh_dir in \
-  /opt/homebrew/bin /opt/homebrew/sbin \
-  "$HOME"/Library/Python/*/bin(N)
-do
-  [[ ${ZSH_DISABLE_HOMEBREW:-0} != 1 && -d $_zsh_dir ]] && path+=("$_zsh_dir")
-done
-unset _zsh_dir
+typeset -a _zsh_brew_dirs=()
+integer _zsh_i
+if [[ ${ZSH_DISABLE_HOMEBREW:-0} != 1 ]]; then
+  for _zsh_dir in /opt/homebrew/bin /opt/homebrew/sbin; do
+    [[ -d $_zsh_dir ]] && _zsh_brew_dirs+=("$_zsh_dir")
+  done
+  if (( ${#_zsh_brew_dirs} )); then
+    path=(${path:|_zsh_brew_dirs})
+    _zsh_i=${path[(i)(/usr/bin|/bin|/usr/sbin|/sbin)]}
+    path=($path[1,_zsh_i-1] $_zsh_brew_dirs $path[_zsh_i,-1])
+  fi
+  for _zsh_dir in "$HOME"/Library/Python/*/bin(N); do
+    path+=("$_zsh_dir")
+  done
+fi
+unset _zsh_dir _zsh_brew_dirs _zsh_i
 # Keg-only openjdk must precede the /usr/bin/java stub, which nvim's JDK check rejects.
 if [[ ${ZSH_DISABLE_HOMEBREW:-0} != 1 && -d /opt/homebrew/opt/openjdk/bin ]]; then
   path=(/opt/homebrew/opt/openjdk/bin $path)

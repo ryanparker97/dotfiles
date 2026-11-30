@@ -28,10 +28,3 @@ if [[ ${ZSH_DISABLE_HOMEBREW:-0} != 1 ]]; then
   unset _zsh_brew _zsh_brew_env _zsh_brew_candidate
 fi
 
-# >>> Codex installer >>>
-path=("$HOME/.local/bin" $path)
-# <<< Codex installer <<<
-
-# Added by OrbStack: command-line tools and integration
-# This won't be added again if you remove it.
-source ~/.orbstack/shell/init.zsh 2>/dev/null || :
