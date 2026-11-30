@@ -103,6 +103,35 @@ return {
       }
     end,
   },
+  {
+    "akinsho/toggleterm.nvim",
+    -- VeryLazy defines the real commands at startup, so counted forms like
+    -- `:2ToggleTerm` work on first use (lazy's cmd stub rejects a count that
+    -- exceeds the buffer's line count). `cmd` and `keys` remain as triggers.
+    event = "VeryLazy",
+    cmd = {
+      "ToggleTerm",
+      "TermExec",
+      "TermSelect",
+      "ToggleTermToggleAll",
+      "ToggleTermSetName",
+      "ToggleTermSendCurrentLine",
+      "ToggleTermSendVisualLines",
+      "ToggleTermSendVisualSelection",
+    },
+    keys = {
+      { "<C-\\>", "<cmd>ToggleTerm<CR>", mode = { "n", "t" }, desc = "Toggle terminal" },
+    },
+    opts = {
+      open_mapping = [[<C-\>]],
+      winbar = {
+        enabled = false,
+        name_formatter = function(term) --  term: Terminal
+          return term.name
+        end,
+      },
+    },
+  },
 
   {
     "folke/which-key.nvim",

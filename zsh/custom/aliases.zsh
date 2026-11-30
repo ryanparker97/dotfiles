@@ -3,13 +3,16 @@
 if (( ${+commands[eza]} )); then
   alias ll='eza -l'
   alias la='eza -la'
+  alias l="eza -l --icons --git -a"
+  alias lt="eza --tree --level=2 --long --icons --git"
+  alias ls="eza --tree --level=2  --icons --git"
 else
   alias ll='ls -lh'
   alias la='ls -lah'
 fi
 
 if (( ${+commands[bat]} )); then
-  alias cat='bat --paging=never'
+  alias cat='bat'
 elif (( ${+commands[batcat]} )); then
   alias cat='batcat --paging=never'
 fi

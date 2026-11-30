@@ -14,8 +14,6 @@ source "$ZSH_CONFIG_ROOT/custom/options.zsh"
 source "$ZSH_CONFIG_ROOT/custom/completion.zsh"
 # cache before every _zsh_cached_init caller (pay-respects, fzf, zoxide, atuin, prompt).
 source "$ZSH_CONFIG_ROOT/custom/cache.zsh"
-# pay-respects after cache: its init goes through _zsh_cached_init.
-source "$ZSH_CONFIG_ROOT/custom/pay-respects.zsh"
 # fzf before omz:
 # Register the custom widget before plugin wrappers are installed.
 source "$ZSH_CONFIG_ROOT/custom/fzf.zsh"

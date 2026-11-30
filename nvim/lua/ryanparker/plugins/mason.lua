@@ -27,6 +27,14 @@ return {
   {
     "mason-org/mason.nvim",
     cmd = { "Mason", "MasonInstall", "MasonUpdate" },
+    init = function()
+      -- Mason resolves python3/npm from PATH; macOS's /usr/bin/python3 is 3.9, too old.
+      -- Homebrew goes ahead of the system dirs only, so a caller's venv/shims still win.
+      -- Same escape hatch as zsh/core/zshenv.
+      if vim.env.ZSH_DISABLE_HOMEBREW ~= "1" then
+        require("ryanparker.util.system").prepend_path({ "/opt/homebrew/bin", "/opt/homebrew/sbin" })
+      end
+    end,
     opts = { ui = { border = "rounded" } },
   },
   {
