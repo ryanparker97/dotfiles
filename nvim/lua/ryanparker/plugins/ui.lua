@@ -10,7 +10,12 @@ return {
     priority = 1000,
     opts = {
       flavour = "mocha",
-      integrations = { which_key = true, gitsigns = true, treesitter = true },
+      integrations = {
+        which_key = true,
+        gitsigns = true,
+        treesitter = true,
+        toggleterm = true,
+      },
     },
     config = function(_, opts)
       require("catppuccin").setup(opts)
@@ -120,16 +125,40 @@ return {
       "ToggleTermSendVisualSelection",
     },
     keys = {
-      { "<C-\\>", "<cmd>ToggleTerm<CR>", mode = { "n", "t" }, desc = "Toggle terminal" },
+      { "<leader>\\", "<cmd>ToggleTerm<CR>", mode = { "n", "t" }, desc = "Toggle floating terminal" },
     },
     opts = {
+      direction = "float",
       open_mapping = [[<C-\>]],
+      hide_numbers = true,
+      shade_terminals = false,
+      start_in_insert = true,
+      insert_mappings = true,
+      terminal_mappings = true,
+      persist_size = true,
+      persist_mode = true,
+      close_on_exit = true,
+      auto_scroll = true,
+      float_opts = {
+        border = "curved",
+        width = function()
+          return math.floor(vim.o.columns * 0.85)
+        end,
+        height = function()
+          return math.floor(vim.o.lines * 0.8)
+        end,
+        winblend = 0,
+        title_pos = "center",
+      },
       winbar = {
         enabled = false,
         name_formatter = function(term) --  term: Terminal
           return term.name
         end,
       },
+      on_open = function(term)
+        vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = term.bufnr, silent = true, desc = "Close terminal" })
+      end,
     },
   },
 
