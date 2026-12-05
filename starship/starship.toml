@@ -22,6 +22,12 @@ disabled = false
 style = 'bold blue'
 symbol = " "
 
+[gcloud]
+symbol = " "
+
+[openstack]
+symbol = " "
+
 [golang]
 format = '[ ](bold cyan)'
 
