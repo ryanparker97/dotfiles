@@ -5,7 +5,6 @@ if (( ${+commands[eza]} )); then
   alias la='eza -la'
   alias l="eza -l --icons --git -a"
   alias lt="eza --tree --level=2 --long --icons --git"
-  alias ls="eza --tree --level=2  --icons --git"
 else
   alias ll='ls -lh'
   alias la='ls -lah'
@@ -31,3 +30,10 @@ fi
 if (( ${+commands[lazygit]} )); then
   alias lg='lazygit'
 fi
+
+# alias git
+alias gst="git status"
+alias gd="git diff"
+
+# terraform
+alias tf="terraform"

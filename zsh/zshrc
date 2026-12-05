@@ -7,6 +7,7 @@
 : ${ZSH_CONFIG_ROOT:=${${(%):-%x}:A:h}} ${ZSH:=$HOME/.oh-my-zsh}
 
 # state first: it sets ZSH_STATE_DIR and ZSH_CACHE_DIR, which later fragments use.
+source "$ZSH_CONFIG_ROOT/custom/export.zsh"
 source "$ZSH_CONFIG_ROOT/custom/state.zsh"
 # history and completion before omz: Oh My Zsh reads HISTFILE and ZSH_COMPDUMP.
 source "$ZSH_CONFIG_ROOT/custom/history.zsh"

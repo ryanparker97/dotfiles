@@ -1,6 +1,7 @@
 # ~/.config/alacritty/alacritty.toml
 # Source of truth: dotfiles/alacritty/alacritty.toml
 # Modern Alacritty TOML config (0.14+ layout).
+# Shared settings mirror ghostty/config (the reference); its custom-shader is skipped (Alacritty has no shaders).
 
 [general]
 import = ["~/.config/alacritty/catppuccin-mocha.toml"]
@@ -17,9 +18,9 @@ TERM = "xterm-256color"
 # macOS: "Full" = normal title bar, "Buttonless" = no traffic lights,
 # "Transparent" = title bar blends with the background, "None" = no chrome.
 decorations = "Buttonless"
-opacity = 0.94
+opacity = 0.6
 blur = true
-padding = { x = 10, y = 8 }
+padding = { x = 10, y = 10 }
 dynamic_padding = true
 startup_mode = "Windowed"
 option_as_alt = "Both"
@@ -30,7 +31,7 @@ history = 50000
 multiplier = 3
 
 [font]
-size = 13
+size = 15
 
 builtin_box_drawing = true
 
@@ -61,13 +62,14 @@ unfocused_hollow = true
 thickness = 0.15
 
 [mouse]
-hide_when_typing = false
+hide_when_typing = true
 
 [selection]
 save_to_clipboard = true
 
 [terminal]
 osc52 = "CopyPaste"
+shell = { program = "/bin/zsh", args = ["-l"] }
 
 # Cmd+click opens URLs and file:line paths (e.g. compiler/test output).
 [[hints.enabled]]
