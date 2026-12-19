@@ -8,7 +8,7 @@ else
   export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
 fi
 
-export FZF_DEFAULT_OPTS='--height=60% --layout=reverse --border=rounded --prompt="  " --pointer="❯ " --preview-window=right:65%:wrap:border-left'
+export FZF_DEFAULT_OPTS='--color=bg:-1,bg+:-1,preview-bg:-1 --height=60% --layout=reverse --border=rounded --prompt="  " --pointer="❯ " --preview-window=right:65%:wrap:border-left'
 
 if (( ${+commands[bat]} )); then
   typeset -g _FZF_PREVIEW_CMD='bat --color=always --style=plain,numbers --line-range=:500 -- {}'
