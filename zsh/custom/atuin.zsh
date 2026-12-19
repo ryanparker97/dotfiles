@@ -8,5 +8,5 @@
 # which drops that first entry and leaves (history completion) as omz.zsh sets it.
 # Sync and the update check are off in ~/.config/atuin/config.toml.
 if (( ${+commands[atuin]} )); then
-  _zsh_cached_init atuin init zsh --disable-up-arrow --disable-ai
+  _zsh_cached_init atuin init zsh
 fi

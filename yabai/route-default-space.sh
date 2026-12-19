@@ -42,7 +42,7 @@ def f(k):
     if isinstance(v, bool):
         return "true" if v else "false"
     v = str(v)
-    for c in ("‎", "‏"):
+    for c in ("\u200e", "\u200f"):
         v = v.replace(c, "")
     return v.replace("\n", " ").replace("\r", " ").replace("\t", " ")
 for k in ("app", "title", "role", "subrole", "can-move", "can-resize",

@@ -17,9 +17,9 @@ TERM = "xterm-256color"
 [window]
 # macOS: "Full" = normal title bar, "Buttonless" = no traffic lights,
 # "Transparent" = title bar blends with the background, "None" = no chrome.
-decorations = "Buttonless"
-opacity = 0.6
-blur = true
+# decorations = "Buttonless"
+opacity = 0.80
+# blur = true
 padding = { x = 10, y = 10 }
 dynamic_padding = true
 startup_mode = "Windowed"
@@ -31,7 +31,7 @@ history = 50000
 multiplier = 3
 
 [font]
-size = 15
+size = 13
 
 builtin_box_drawing = true
 

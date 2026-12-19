@@ -66,26 +66,26 @@ Prefix is `Ctrl-A`. `M-` is Alt/Option and needs no prefix.
 
 ### skhd (yabai)
 
-`⌃⌥` = Control + Option held together (both left of the space bar on a MacBook; any keyboard works). Config: `skhd/skhdrc`. If nothing responds, run `skhd --reload`.
+Targets `jackielii/skhd.zig` (`skhd --reload`, `skhd --status`). `Hyper` = `⌃⌥⇧⌘` (Control + Option + Shift + Command). Config: `skhd/skhdrc`.
 
 **Normal mode**
 
 | Key | Action |
 | --- | --- |
-| `⌃⌥ h/j/k/l` | focus window west / south / north / east (falls through to the next display at the edge) |
-| `⌃⌥ tab` | focus the previously used window |
-| `⌃⌥ f` | toggle zoom-fullscreen |
-| `⌃⌥ t` | toggle float (centered at 2/3 size) |
-| `⌃⌥ b` | balance window sizes on this space |
-| `⌃⌥ r` | rotate layout 90° |
-| `⌃⌥ x` | toggle split direction |
-| `⌃⌥ v` | mirror layout on the y-axis |
-| `⌃⌥ a` / `⌃⌥ d` | stack / bsp layout |
-| `⌃⌥ return` | new Alacritty window |
-| `⌃⌥ 1`…`5` | go to Desktop chat / terminal / web / notes / default |
-| `⌃⌥ m` / `⌃⌥ s` / `⌃⌥ e` | enter move / swap / resize mode |
+| `Hyper h/j/k/l` | focus window west / south / north / east (falls through to the next display at the edge) |
+| `Hyper tab` | focus the previously used window |
+| `Hyper f` | toggle zoom-fullscreen |
+| `Hyper t` | toggle float (centered at 2/3 size) |
+| `Hyper b` | balance window sizes on this space |
+| `Hyper r` | rotate layout 90° |
+| `Hyper x` | toggle split direction |
+| `Hyper v` | mirror layout on the y-axis |
+| `Hyper a` / `Hyper d` | stack / bsp layout |
+| `Hyper return` | new Alacritty window |
+| `Hyper 1`…`5` | go to Desktop chat / terminal / web / notes / default |
+| `Hyper m` / `Hyper s` / `Hyper e` | enter move / swap / resize mode |
 
-**Inside a mode**: release `⌃⌥` and press the plain key. While a mode is on, skhd captures every key, so normal typing does nothing until you leave.
+**Inside a mode**: release `Hyper` and press the plain key. While a mode is on, skhd captures every key, so normal typing does nothing until you leave.
 
 | Mode | Key | Action |
 | --- | --- | --- |

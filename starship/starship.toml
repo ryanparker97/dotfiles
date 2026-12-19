@@ -23,6 +23,7 @@ style = 'bold blue'
 symbol = " "
 
 [gcloud]
+disabled = true
 symbol = " "
 
 [openstack]

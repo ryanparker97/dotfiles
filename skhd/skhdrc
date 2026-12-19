@@ -1,19 +1,27 @@
-# skhd configuration for the MacBook built-in keyboard (any keyboard works).
+# skhd configuration targeting jackielii/skhd.zig (v0.2.4+) using `.define`
+# command definitions. Reload with `skhd --reload`; check with `skhd --status`.
 #
-# There is no WM layer: type the chords directly.
+# Every direct chord uses `hyper` (`cmd + ctrl + alt + shift`).
 #
-# Every direct chord is `ctrl + alt` (Control + Option, both left of the space
-# bar) plus a key. Used for focus H J K L, Tab, zoom F, float T, layout
-# B R X V A D, Return, Spaces 1-5, and the modes M S E.
+# Modes: enter with `hyper + m/s/e`, then release Hyper and press plain
+# H/J/K/L (or 1-5 in move). Esc or the plain mode key (m/s/e) leaves.
+# Move and swap exit automatically after one action (`skhd -k 'escape'`);
+# resize stays active until you leave.
 #
-# Modes: enter with ctrl + alt + M/S/E, then release Ctrl+Alt and press plain
-# H/J/K/L (or 1-5 in move). Esc or the plain mode key (M/S/E) leaves. Move and
-# swap leave by themselves after one action (skhd -k 'escape'); resize stays
-# until you leave.
+# `.SHELL` is intentionally omitted: leaving `$SHELL` (`/bin/zsh`) ensures
+# `~/.zshenv` adds `/opt/homebrew/bin` to `PATH` for non-login LaunchAgent
+# invocations (unlike `/bin/dash`).
 #
 # Collisions: tmux owns plain Alt and Alt+Shift, macOS owns Cmd+Opt and
-# Ctrl+Cmd. No `C-M-` binding exists in tmux, nvim or Alacritty. VoiceOver uses
-# Ctrl+Option only while it is on.
+# Ctrl+Cmd.
+
+# Reusable command definitions (skhd.zig)
+.define focus_dir   : yabai -m window --focus {{1}} || yabai -m display --focus {{1}}
+.define focus_space : skhd -k "ctrl - {{1}}"
+.define warp_dir    : yabai -m window --warp {{1}} ; skhd -k 'escape'
+.define swap_dir    : yabai -m window --swap {{1}} ; skhd -k 'escape'
+.define send_space  : yabai -m window --space {{1}} ; skhd -k 'escape'
+.define resize_edge : yabai -m window --resize {{1}}:{{3}}:{{4}} || yabai -m window --resize {{2}}:{{3}}:{{4}}
 
 # Mode declarations must precede the bindings that enter them.
 :: move @
@@ -24,10 +32,10 @@
 # focus windows (falls through to the neighbouring display at the edge)
 # ---------------------------------------------------------------------------
 
-hyper - h : yabai -m window --focus west  || yabai -m display --focus west
-hyper - j : yabai -m window --focus south || yabai -m display --focus south
-hyper - k : yabai -m window --focus north || yabai -m display --focus north
-hyper - l : yabai -m window --focus east  || yabai -m display --focus east
+hyper - h : @focus_dir("west")
+hyper - j : @focus_dir("south")
+hyper - k : @focus_dir("north")
+hyper - l : @focus_dir("east")
 
 # Jump back to the previously focused window.
 hyper - tab : yabai -m window --focus recent
@@ -39,24 +47,24 @@ hyper - tab : yabai -m window --focus recent
 hyper - f : yabai -m window --toggle zoom-fullscreen
 
 # Toggle floating; a window that becomes floating is centered at 2/3 size.
-ctrl + alt - t : yabai -m window --toggle float --grid 6:6:1:1:4:4
+hyper - t : yabai -m window --toggle float && yabai -m window --grid 6:6:1:1:4:4
 
 # ---------------------------------------------------------------------------
 # layout actions
 # ---------------------------------------------------------------------------
 
-ctrl + alt - b : yabai -m space --balance
-ctrl + alt - r : yabai -m space --rotate 90
-ctrl + alt - x : yabai -m window --toggle split
-ctrl + alt - v : yabai -m space --mirror y-axis
-ctrl + alt - a : yabai -m space --layout stack
-ctrl + alt - d : yabai -m space --layout bsp
+hyper - b : yabai -m space --balance
+hyper - r : yabai -m space --rotate 90
+hyper - x : yabai -m window --toggle split
+hyper - v : yabai -m space --mirror y-axis
+hyper - a : yabai -m space --layout stack
+hyper - d : yabai -m space --layout bsp
 
 # ---------------------------------------------------------------------------
 # launch
 # ---------------------------------------------------------------------------
 
-ctrl + alt - return : alacritty msg create-window || open -na Alacritty
+hyper - return : alacritty msg create-window || open -na Alacritty
 
 # ---------------------------------------------------------------------------
 # focus named Spaces (chat/terminal/web/notes/default)
@@ -67,52 +75,54 @@ ctrl + alt - return : alacritty msg create-window || open -na Alacritty
 # is Space index N, which matches the labels in yabairc.
 # ---------------------------------------------------------------------------
 
-hyper - 1 : skhd -k "ctrl - 1"   # chat
-hyper - 2 : skhd -k "ctrl - 2"   # terminal
-hyper - 3 : skhd -k "ctrl - 3"   # web
-hyper - 4 : skhd -k "ctrl - 4"   # notes
-hyper - 5 : skhd -k "ctrl - 5"   # default
+# 1=chat, 2=terminal, 3=web, 4=notes, 5=default
+hyper - 1 : @focus_space("1")
+hyper - 2 : @focus_space("2")
+hyper - 3 : @focus_space("3")
+hyper - 4 : @focus_space("4")
+hyper - 5 : @focus_space("5")
 
 # ---------------------------------------------------------------------------
 # Enter temporary modes (the plain mode key or Esc leaves again)
 # ---------------------------------------------------------------------------
 
-ctrl + alt - m ; move
-ctrl + alt - s ; swap
-ctrl + alt - e ; resize
+hyper - m ; move
+hyper - s ; swap
+hyper - e ; resize
 
 # Warp/move focused window within the current Space, then return to default mode.
-move < h : yabai -m window --warp west  ; skhd -k 'escape'
-move < j : yabai -m window --warp south ; skhd -k 'escape'
-move < k : yabai -m window --warp north ; skhd -k 'escape'
-move < l : yabai -m window --warp east  ; skhd -k 'escape'
+move < h : @warp_dir("west")
+move < j : @warp_dir("south")
+move < k : @warp_dir("north")
+move < l : @warp_dir("east")
 
 # Send the focused window to a named Space without following it. Moving a window
 # to another Space uses yabai's SIP-on window-move path, which is unverified on
 # macOS 27. If it fails, the window stays put, the error goes to
 # /tmp/skhd_$USER.err.log, and the mode still exits.
-move < 1 : yabai -m window --space chat     ; skhd -k 'escape'
-move < 2 : yabai -m window --space terminal ; skhd -k 'escape'
-move < 3 : yabai -m window --space web      ; skhd -k 'escape'
-move < 4 : yabai -m window --space notes    ; skhd -k 'escape'
-move < 5 : yabai -m window --space default  ; skhd -k 'escape'
+# 1=chat, 2=terminal, 3=web, 4=notes, 5=default
+move < 1 : @send_space("chat")
+move < 2 : @send_space("terminal")
+move < 3 : @send_space("web")
+move < 4 : @send_space("notes")
+move < 5 : @send_space("default")
 move < m ; default
 move < escape ; default
 
 # Swap focused window, then return to default mode.
-swap < h : yabai -m window --swap west  ; skhd -k 'escape'
-swap < j : yabai -m window --swap south ; skhd -k 'escape'
-swap < k : yabai -m window --swap north ; skhd -k 'escape'
-swap < l : yabai -m window --swap east  ; skhd -k 'escape'
+swap < h : @swap_dir("west")
+swap < j : @swap_dir("south")
+swap < k : @swap_dir("north")
+swap < l : @swap_dir("east")
 swap < s ; default
 swap < escape ; default
 
 # Resize stays active until you leave it, so you can tap H/J/K/L repeatedly.
 # Each key grows toward its direction, or shrinks the opposite edge when already
 # at the screen boundary.
-resize < h : yabai -m window --resize left:-60:0  || yabai -m window --resize right:-60:0
-resize < j : yabai -m window --resize bottom:0:60 || yabai -m window --resize top:0:60
-resize < k : yabai -m window --resize top:0:-60   || yabai -m window --resize bottom:0:-60
-resize < l : yabai -m window --resize right:60:0  || yabai -m window --resize left:60:0
+resize < h : @resize_edge("left", "right", "-60", "0")
+resize < j : @resize_edge("bottom", "top", "0", "60")
+resize < k : @resize_edge("top", "bottom", "0", "-60")
+resize < l : @resize_edge("right", "left", "60", "0")
 resize < e ; default
 resize < escape ; default
