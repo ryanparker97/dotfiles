@@ -34,6 +34,8 @@ fi
 # alias git
 alias gst="git status"
 alias gd="git diff"
+# Committer date: git does not record push time.
+alias glog="git log --graph --all --date=format:'%Y-%m-%d %H:%M' --pretty='%C(yellow)%h%C(reset) %C(cyan)%cd%C(reset) %C(green)(%cr)%C(reset)%C(auto)%d%C(reset) %s'"
 
 # terraform
 alias tf="terraform"
