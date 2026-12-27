@@ -7,13 +7,12 @@
 : ${ZSH_CONFIG_ROOT:=${${(%):-%x}:A:h}} ${ZSH:=$HOME/.oh-my-zsh}
 
 # state first: it sets ZSH_STATE_DIR and ZSH_CACHE_DIR, which later fragments use.
-source "$ZSH_CONFIG_ROOT/custom/export.zsh"
 source "$ZSH_CONFIG_ROOT/custom/state.zsh"
 # history and completion before omz: Oh My Zsh reads HISTFILE and ZSH_COMPDUMP.
 source "$ZSH_CONFIG_ROOT/custom/history.zsh"
 source "$ZSH_CONFIG_ROOT/custom/options.zsh"
 source "$ZSH_CONFIG_ROOT/custom/completion.zsh"
-# cache before every _zsh_cached_init caller (pay-respects, fzf, zoxide, atuin, prompt).
+# cache before every _zsh_cached_init caller (fzf, zoxide, atuin, prompt).
 source "$ZSH_CONFIG_ROOT/custom/cache.zsh"
 # fzf before omz:
 # Register the custom widget before plugin wrappers are installed.

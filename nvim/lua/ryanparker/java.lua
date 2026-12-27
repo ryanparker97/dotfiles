@@ -126,7 +126,6 @@ function M.start()
       java = {
         configuration = {
           updateBuildConfiguration = "interactive",
-          runtimes = { { name = "JavaSE-Default", path = jdk, default = true } },
         },
         format = { enabled = true },
         signatureHelp = { enabled = true },

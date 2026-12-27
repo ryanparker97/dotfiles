@@ -1,18 +1,45 @@
 # dotfiles
 
-Personal configuration for zsh (Oh My Zsh + Starship), alacritty, tmux, nvim, and karabiner.
+Personal macOS configuration for zsh (Oh My Zsh + Starship), alacritty, ghostty, tmux, nvim and atuin.
+
+| Folder | What it configures |
+| --- | --- |
+| [`zsh/`](zsh/README.md) | Shell: fragments, plugins, keys |
+| `starship/` | Prompt |
+| `alacritty/`, `ghostty/` | Terminals |
+| [`tmux/`](tmux/README.md) | tmux: keys, plugins, session restore |
+| `nvim/` | Neovim |
+| `atuin/` | History search (optional) |
 
 ## Install
 
+1. Install the tools: `brew bundle`. Homebrew no longer installs Alacritty (the app does not pass macOS's Gatekeeper check), so take the `.dmg` from its [releases page](https://github.com/alacritty/alacritty/releases).
+2. Install [Oh My Zsh](https://ohmyz.sh/) and tmux's plugin manager:
+
+   ```sh
+   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+   git clone git@github.com:tmux-plugins/tpm.git ~/.tmux/plugins/tpm
+   ```
+
+3. Link the configs. Preview with `--dry-run` first:
+
+   ```sh
+   ./install.sh --dry-run
+   ./install.sh
+   ```
+
+   It is safe to run again: correct links stay, and anything else in the way is moved to `<path>.bak.<timestamp>`.
+4. Open a new terminal, start tmux and press `prefix I` to install its plugins. Neovim installs its own on first start.
+
+The links are live, so an edit here takes effect in the next shell. Do not set `ZDOTDIR`; see `zsh/README.md`.
+
+## Check
+
 ```sh
-./install.sh
+zsh scripts/check.zsh
 ```
 
-Symlinks each config into `$HOME` / `${XDG_CONFIG_HOME:-~/.config}`. It is idempotent: correct links are left alone, and anything else in the way is moved to `<path>.bak.<timestamp>`.
-
-Prerequisites: [Oh My Zsh](https://ohmyz.sh/) at `~/.oh-my-zsh` (not installed automatically), plus starship, fzf, zoxide, tmux, and a Nerd Font (FiraCode).
-
-Do not set `ZDOTDIR`; see `zsh/README.md`.
+Checks syntax, the links, a clean shell start, the tmux config and a clean nvim start.
 
 ## Keymaps
 
@@ -20,7 +47,9 @@ Do not set `ZDOTDIR`; see `zsh/README.md`.
 
 | Key | Action |
 | --- | --- |
-| `Ctrl-F` | fzf file picker (no hidden files) |
+| `Tab` | completion menu |
+| `Ctrl-R` | history search |
+| `Ctrl-T` / `Ctrl-F` | fzf file picker, with / without hidden files |
 | `Ctrl-G` | fzf cd widget |
 | `Alt-,` | insert last word |
 | `Home` / `End` | beginning / end of line |
@@ -43,26 +72,27 @@ Prefix is `Ctrl-A`. `M-` is Alt/Option and needs no prefix.
 | `M-z` | zoom pane |
 | `M-r` | reload tmux config |
 | `M-[` | enter copy mode (`v` begins selection) |
-| `prefix h/j/k/l` | select pane left / down / up / right |
+| `prefix h/j/l` | select pane left / down / right (up: `M-k`) |
 | `prefix s` / `prefix v` | split below / right (current path) |
 | `prefix ,` `.` `-` `=` | resize pane left / right / down / up (repeatable) |
 | `prefix H` / `prefix L` | previous / next window |
-| `prefix Ctrl-C` | new window in `$HOME` |
-| `prefix c` / `prefix x` | kill pane / swap pane down |
+| `prefix c` | new window in `$HOME` |
+| `prefix k` / `prefix x` | kill pane, without asking / swap pane down |
 | `prefix z` | zoom pane |
 | `prefix r` | rename window |
 | `prefix R` | reload tmux config |
 | `prefix Ctrl-A` | last window |
 | `prefix w` / `prefix Ctrl-W` / `prefix "` | list / choose windows |
 | `prefix S` | choose session |
-| `prefix Ctrl-D` | detach |
+| `prefix d` | detach |
 | `prefix Ctrl-X` | lock server |
 | `prefix *` | synchronize panes |
-| `prefix P` | toggle pane border status |
+| `prefix T` | set the pane title |
 | `prefix K` | clear screen |
 | `prefix :` | command prompt |
 | `prefix o` | sessionx session switcher |
-| `prefix p` | floax floating pane |
+| `prefix p` / `prefix P` | floax floating pane / its menu |
+| `prefix Space` | which-key menu |
 | `prefix Ctrl-S` / `prefix Ctrl-R` | save / restore sessions (automatic, see `tmux/README.md`) |
 
 ### Neovim
@@ -83,6 +113,7 @@ Leader is `<Space>`.
 | `<leader>un` | notification history |
 | `<leader>uc` | toggle code context |
 | `<leader>Ss`, `<leader>Sl`, `<leader>Sd` | session: restore / last / don't save |
+| `<C-\>`, `<leader>\` | toggle floating terminal |
 | `<Esc><Esc>` | exit terminal mode (terminal) |
 | `<C-a>` / `<C-e>` | start / end of line (insert) |
 

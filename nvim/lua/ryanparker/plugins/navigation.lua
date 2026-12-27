@@ -131,7 +131,7 @@ return {
 
   {
     -- Same <M-h/j/k/l> keys as tmux; at the edge of the Neovim layout it moves to
-    -- the neighbouring tmux pane (see the is_vim binds in tmux/tmux.conf).
+    -- the neighbouring tmux pane (see the @pane-is-vim binds in tmux/tmux.conf).
     "mrjones2014/smart-splits.nvim",
     lazy = false, -- the tmux backend marks the pane (@pane-is-vim) at startup; do not lazy load
     dependencies = {

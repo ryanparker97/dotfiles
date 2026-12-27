@@ -1,14 +1,12 @@
 # Oh My Zsh: update mode, plugin settings and list, theme, then the framework itself.
 zstyle ':omz:update' mode disabled
 
-# Order rule: fzf-tab after compinit (oh-my-zsh.sh runs it before sourcing plugins)
-# and before the widget-wrapping plugins; zsh-syntax-highlighting must stay last
-# so it wraps widgets from earlier plugins.
+# Order rule: zsh-syntax-highlighting stays last so it wraps the widgets that
+# earlier plugins install.
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=200
 plugins=(
   dotenv
-  fzf-tab
   zsh-autosuggestions
   zsh-syntax-highlighting
 )
