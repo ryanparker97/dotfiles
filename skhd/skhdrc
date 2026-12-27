@@ -1,10 +1,11 @@
 # skhd configuration targeting jackielii/skhd.zig (v0.2.4+) using `.define`
 # command definitions. Reload with `skhd --reload`; check with `skhd --status`.
+# Log: ~/Library/Logs/skhd.log
 #
 # Every direct chord uses `hyper` (`cmd + ctrl + alt + shift`).
 #
 # Modes: enter with `hyper + m/s/e`, then release Hyper and press plain
-# H/J/K/L (or 1-5 in move). Esc or the plain mode key (m/s/e) leaves.
+# H/J/K/L. Esc or the plain mode key (m/s/e) leaves.
 # Move and swap exit automatically after one action (`skhd -k 'escape'`);
 # resize stays active until you leave.
 #
@@ -17,10 +18,9 @@
 
 # Reusable command definitions (skhd.zig)
 .define focus_dir   : yabai -m window --focus {{1}} || yabai -m display --focus {{1}}
-.define focus_space : skhd -k "ctrl - {{1}}"
+.define focus_space : yabai -m space --focus {{1}}
 .define warp_dir    : yabai -m window --warp {{1}} ; skhd -k 'escape'
 .define swap_dir    : yabai -m window --swap {{1}} ; skhd -k 'escape'
-.define send_space  : yabai -m window --space {{1}} ; skhd -k 'escape'
 .define resize_edge : yabai -m window --resize {{1}}:{{3}}:{{4}} || yabai -m window --resize {{2}}:{{3}}:{{4}}
 
 # Mode declarations must precede the bindings that enter them.
@@ -39,6 +39,10 @@ hyper - l : @focus_dir("east")
 
 # Jump back to the previously focused window.
 hyper - tab : yabai -m window --focus recent
+
+# Next / previous window in a stack; wraps around at the ends.
+hyper - n : yabai -m window --focus stack.next || yabai -m window --focus stack.first
+hyper - p : yabai -m window --focus stack.prev || yabai -m window --focus stack.last
 
 # ---------------------------------------------------------------------------
 # zoom and float
@@ -59,6 +63,8 @@ hyper - x : yabai -m window --toggle split
 hyper - v : yabai -m space --mirror y-axis
 hyper - a : yabai -m space --layout stack
 hyper - d : yabai -m space --layout bsp
+# Columns side by side that scroll with focus (Christian-SC26/yabai fork only).
+hyper - g : yabai -m space --layout scroll
 
 # ---------------------------------------------------------------------------
 # launch
@@ -67,20 +73,17 @@ hyper - d : yabai -m space --layout bsp
 hyper - return : alacritty msg create-window || open -na Alacritty
 
 # ---------------------------------------------------------------------------
-# focus named Spaces (chat/terminal/web/notes/default)
-# yabai's SIP-on `space --focus` (7.1.19+) is broken on macOS 27 (asmvik/yabai
-# #2822, #2842), so these send macOS's own "Switch to Desktop N" shortcut
-# (ctrl + N) instead. Enable them in
-# System Settings > Keyboard > Keyboard Shortcuts > Mission Control. Desktop N
-# is Space index N, which matches the labels in yabairc.
+# focus named Spaces, by the labels set in yabairc
+# Works with SIP on in the Christian-SC26/yabai fork. There is no key to send a
+# window to another Space: macOS 27.3 rejects that move while SIP is on
+# (asmvik/yabai#2853). Drag it in Mission Control instead.
 # ---------------------------------------------------------------------------
 
-# 1=chat, 2=terminal, 3=web, 4=notes, 5=default
-hyper - 1 : @focus_space("1")
-hyper - 2 : @focus_space("2")
-hyper - 3 : @focus_space("3")
-hyper - 4 : @focus_space("4")
-hyper - 5 : @focus_space("5")
+hyper - 1 : @focus_space("chat")
+hyper - 2 : @focus_space("terminal")
+hyper - 3 : @focus_space("web")
+hyper - 4 : @focus_space("notes")
+hyper - 5 : @focus_space("default")
 
 # ---------------------------------------------------------------------------
 # Enter temporary modes (the plain mode key or Esc leaves again)
@@ -95,17 +98,6 @@ move < h : @warp_dir("west")
 move < j : @warp_dir("south")
 move < k : @warp_dir("north")
 move < l : @warp_dir("east")
-
-# Send the focused window to a named Space without following it. Moving a window
-# to another Space uses yabai's SIP-on window-move path, which is unverified on
-# macOS 27. If it fails, the window stays put, the error goes to
-# /tmp/skhd_$USER.err.log, and the mode still exits.
-# 1=chat, 2=terminal, 3=web, 4=notes, 5=default
-move < 1 : @send_space("chat")
-move < 2 : @send_space("terminal")
-move < 3 : @send_space("web")
-move < 4 : @send_space("notes")
-move < 5 : @send_space("default")
 move < m ; default
 move < escape ; default
 
