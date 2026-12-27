@@ -43,10 +43,10 @@ background = "#a6adc8"
 
 [colors.normal]
 black = "#45475a"
-red = "#ffc4d3"
+red = "#ffd0dc"
 green = "#b9f5b3"
 yellow = "#ffedb8"
-blue = "#c6dcff"
+blue = "#d3e4ff"
 magenta = "#ffd6f3"
 cyan = "#aef5e8"
 white = "#e6e9f5"
@@ -54,10 +54,22 @@ white = "#e6e9f5"
 [colors.bright]
 # Bright black is the grey used for comments, hints and shell suggestions.
 black = "#d3d8ea"
-red = "#ffc4d3"
+red = "#ffd0dc"
 green = "#b9f5b3"
 yellow = "#ffedb8"
-blue = "#c6dcff"
+blue = "#d3e4ff"
 magenta = "#ffd6f3"
 cyan = "#aef5e8"
 white = "#ffffff"
+
+# Faint text. Without this table Alacritty darkens the normal colours to 66%,
+# which is unreadable over the wallpaper; these are at about 90%.
+[colors.dim]
+black = "#a6adc8"
+red = "#e6bbc6"
+green = "#a6dca1"
+yellow = "#e6d5a6"
+blue = "#becde6"
+magenta = "#e6c1db"
+cyan = "#9ddcd1"
+white = "#cfd2dc"
