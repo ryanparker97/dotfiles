@@ -1,12 +1,12 @@
 # dotfiles
 
-Personal macOS configuration for zsh (Oh My Zsh + Starship), alacritty, ghostty, tmux, nvim and atuin.
+Personal macOS configuration for zsh (Oh My Zsh + Starship), alacritty, tmux, nvim and atuin.
 
 | Folder | What it configures |
 | --- | --- |
 | [`zsh/`](zsh/README.md) | Shell: fragments, plugins, keys |
 | `starship/` | Prompt |
-| `alacritty/`, `ghostty/` | Terminals |
+| `alacritty/` | Terminal |
 | [`tmux/`](tmux/README.md) | tmux: keys, plugins, session restore |
 | `nvim/` | Neovim |
 | `atuin/` | History search (optional) |

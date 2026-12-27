@@ -1,7 +1,6 @@
 # ~/.config/alacritty/alacritty.toml
 # Source of truth: dotfiles/alacritty/alacritty.toml
 # Modern Alacritty TOML config (0.14+ layout).
-# Shared settings mirror ghostty/config (the reference); its custom-shader is skipped (Alacritty has no shaders).
 
 [general]
 import = ["~/.config/alacritty/catppuccin-mocha.toml"]
@@ -18,8 +17,8 @@ TERM = "xterm-256color"
 # macOS: "Full" = normal title bar, "Buttonless" = no traffic lights,
 # "Transparent" = title bar blends with the background, "None" = no chrome.
 decorations = "Buttonless"
-opacity = 0.6
-# blur = true
+opacity = 0.5
+blur = true
 padding = { x = 10, y = 10 }
 dynamic_padding = true
 startup_mode = "Windowed"
@@ -39,10 +38,11 @@ builtin_box_drawing = true
 x = 0
 y = 2
 
-# SemiBold keeps text readable over the wallpaper at low window opacity.
+# Bold keeps text readable over the wallpaper at low window opacity (Alacritty
+# cannot outline text). Bold text then differs from normal text by colour only.
 [font.normal]
 family = "FiraCode Nerd Font"
-style = "SemiBold"
+style = "Bold"
 
 [font.bold]
 family = "FiraCode Nerd Font"

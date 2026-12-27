@@ -13,7 +13,6 @@ brew "atuin"            # optional: Ctrl-R history search
 # Terminal
 brew "tmux"
 # Alacritty is not here: Homebrew disabled its cask (see README.md).
-cask "ghostty"
 cask "font-fira-code-nerd-font"
 
 # Editor

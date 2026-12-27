@@ -42,7 +42,7 @@ out=$(
 report "zsh fragments" "$out"
 
 # Links: without them the next checks would test another copy. atuin is optional.
-dirs=(zsh starship alacritty ghostty tmux nvim)
+dirs=(zsh starship alacritty tmux nvim)
 if (( ${+commands[atuin]} )); then dirs+=(atuin); else print -r -- "SKIP atuin link (atuin is not installed)"; fi
 typeset -A links=(.zshrc zsh/zshrc .zshenv zsh/core/zshenv .zprofile zsh/core/zprofile)
 for dir in $dirs; do links[.config/$dir]=$dir; done

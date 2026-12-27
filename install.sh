@@ -49,6 +49,6 @@ link() {
 link zsh/core/zshenv   "$HOME/.zshenv"
 link zsh/core/zprofile "$HOME/.zprofile"
 link zsh/zshrc         "$HOME/.zshrc"
-for dir in zsh starship alacritty ghostty tmux nvim atuin; do
+for dir in zsh starship alacritty tmux nvim atuin; do
   link "$dir" "$config/$dir"
 done

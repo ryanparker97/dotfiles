@@ -16,7 +16,6 @@ characters.
 
 Suggested terminal-side settings:
 
-- Ghostty: this repo sets `macos-option-as-alt = true` in `ghostty/config`.
 - Alacritty: this repo sets `option_as_alt = "Both"` in `alacritty/alacritty.toml`.
 
 `escape-time` is set to `10` to make Alt/Meta recognition more reliable for
