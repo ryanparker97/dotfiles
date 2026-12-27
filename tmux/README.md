@@ -49,3 +49,23 @@ No prefix:
 | `Alt-r` | Reload config |
 
 Prefix remains `Ctrl-a` for tmux defaults/fallbacks. Split fallbacks are `Ctrl-a s` for vertical and `Ctrl-a v` for horizontal, plus tmux defaults `Ctrl-a -` and `Ctrl-a |`.
+
+## Save and restore sessions
+
+tmux-resurrect and tmux-continuum save every session each 5 minutes and restore them when a
+new tmux server starts, so after an accidental quit just run `tmux` again.
+
+| Key | Action |
+| --- | --- |
+| `Ctrl-a Ctrl-s` | Save now |
+| `Ctrl-a Ctrl-r` | Restore what is missing, such as a window closed by mistake |
+
+- **Comes back:** sessions, windows, pane layout, folders, the visible text of each pane, and
+  programs such as nvim and less. Claude panes restart with `claude --continue`, the latest
+  conversation of that folder.
+- **Does not come back:** other running programs, and anything since the last save.
+- **Only the terminal window closed?** The tmux server is still running: use `tmux attach`.
+- **Start empty once:** `touch ~/tmux_no_auto_restore`, start tmux, then delete that file.
+- **Where:** `~/.local/share/tmux/resurrect`, readable only by you. The saved screen text is not
+  encrypted. Older saves stay for 30 days; to use one, point the `last` link in that folder at
+  it and press `Ctrl-a Ctrl-r`.
