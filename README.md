@@ -63,6 +63,7 @@ Prefix is `Ctrl-A`. `M-` is Alt/Option and needs no prefix.
 | `prefix :` | command prompt |
 | `prefix o` | sessionx session switcher |
 | `prefix p` | floax floating pane |
+| `prefix Ctrl-S` / `prefix Ctrl-R` | save / restore sessions (automatic, see `tmux/README.md`) |
 
 ### Neovim
 
