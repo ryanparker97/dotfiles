@@ -18,7 +18,7 @@ TERM = "xterm-256color"
 # macOS: "Full" = normal title bar, "Buttonless" = no traffic lights,
 # "Transparent" = title bar blends with the background, "None" = no chrome.
 decorations = "Buttonless"
-opacity = 0.65
+opacity = 0.6
 # blur = true
 padding = { x = 10, y = 10 }
 dynamic_padding = true
@@ -39,9 +39,10 @@ builtin_box_drawing = true
 x = 0
 y = 2
 
+# SemiBold keeps text readable over the wallpaper at low window opacity.
 [font.normal]
 family = "FiraCode Nerd Font"
-style = "Regular"
+style = "SemiBold"
 
 [font.bold]
 family = "FiraCode Nerd Font"
