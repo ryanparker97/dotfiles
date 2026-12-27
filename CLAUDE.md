@@ -1,8 +1,8 @@
 # dotfiles
 
 ## Project
-Personal macOS dev environment config: zsh (Oh My Zsh + Starship), alacritty, ghostty,
-tmux, nvim, atuin. Live: files are symlinked into $HOME and ~/.config, so
+Personal macOS dev environment config: zsh (Oh My Zsh + Starship), alacritty, tmux,
+nvim, atuin. Live: files are symlinked into $HOME and ~/.config, so
 an edit takes effect in the next shell.
 
 `./install.sh` creates the links; `--dry-run` only shows them.
