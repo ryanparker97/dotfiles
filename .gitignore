@@ -1,74 +1,30 @@
-# Arbiter runtime data
-logs/**
-!logs/
-!logs/.gitkeep
-state/**
-!state/
-!state/.gitkeep
-
-# Local dotfiles debug / scratch artifacts
-.DS_Store
-tmp/
-.tmp-*/
-.pi-antigravity-research-tmp/
-nvim/trace_*.txt
-nvim/*.log
-
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-# Local coding harness state
-.pi/
-git/config.local
-
-# Local machine / secret config
+# Machine-local and secret files
 .env
 .env.*
 !.env.example
-!.env.*.example
 CLAUDE.local.md
-.claude/settings.local.json
-.claude/*.local.json
+*.local
+*.local.*
+auth.json
+*.credentials*
+
+# Tool state; some of these hold credentials or session data
+.crew/
 .antigravity/
 .antigravitycli/
+.codex/
 .gemini/
-
-# Tool-managed checkouts / dependency caches
-tmux/plugins/
-node_modules/
-
-# Python virtualenvs / coverage caches
-.venv/
-venv/
-.mypy_cache/
-.ruff_cache/
-.coverage
-coverage.xml
-htmlcov/
-
-# Editor / backup artifacts
-._*
-*.swp
-*.swo
-*~
-*.bak
-*.backup
-*.orig
-
-# Multiagent required ignores
-**/settings.local.json
-**/auth.json
-.credentials.json
-**/*.credentials*
-.codex/auth.json
-**/*.local.*
-*.bak.*
-# Legacy/accidental hcom runtime guards; .multi-agent-runtime/ is the current project-local runtime
-hcom/config.toml
-hcom/*.db
-hcom/*.sqlite*
-hcom/logs/
+.pi/
 .multi-agent-runtime/
+hcom/
+state/
+tmux/plugins/
 
-.crew/
+# Logs, backups and editor files
+*.log
+*.bak
+*.bak.*
+*.orig
+*.sw[op]
+*~
+.DS_Store

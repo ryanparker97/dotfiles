@@ -4,13 +4,9 @@ Minimal tmux configuration focused on Meta/Alt no-prefix navigation.
 
 ## Install
 
-Symlink this directory into place:
+`./install.sh` in the repository root links this folder to `~/.config/tmux`.
 
-```sh
-ln -s "$(pwd)/tmux" ~/.config/tmux
-```
-
-Reload from inside tmux with `Alt-r` or `Ctrl-a r`.
+Reload from inside tmux with `Alt-r` or `Ctrl-a R`.
 
 ## Meta / Alt keys
 
@@ -20,7 +16,7 @@ characters.
 
 Suggested terminal-side settings:
 
-- Ghostty: enable Option-as-Alt in your Ghostty config if needed.
+- Ghostty: this repo sets `macos-option-as-alt = true` in `ghostty/config`.
 - Alacritty: this repo sets `option_as_alt = "Both"` in `alacritty/alacritty.toml`.
 
 `escape-time` is set to `10` to make Alt/Meta recognition more reliable for
@@ -39,8 +35,8 @@ No prefix:
 | `Alt-p` / `Alt-n` | Previous/next window |
 | `Alt-H` / `Alt-L` | Previous/next window |
 | `Alt-1` … `Alt-9` | Select window 1-9 |
-| `Alt-s` | Split vertically |
-| `Alt-v` | Split horizontally |
+| `Alt-s` | Split below |
+| `Alt-v` | Split right |
 | `Alt-c` | New window |
 | `Alt-z` | Zoom pane |
 | `Alt-w` | Choose tree |
@@ -48,7 +44,11 @@ No prefix:
 | `Alt-[` | Copy mode |
 | `Alt-r` | Reload config |
 
-Prefix remains `Ctrl-a` for tmux defaults/fallbacks. Split fallbacks are `Ctrl-a s` for vertical and `Ctrl-a v` for horizontal, plus tmux defaults `Ctrl-a -` and `Ctrl-a |`.
+The prefix is `Ctrl-a`; its keys are listed in the [main README](../README.md#tmux). `Alt-h/j/k/l` also moves
+through Neovim splits, using the `@pane-is-vim` option that smart-splits.nvim sets.
+
+`TERM` is `tmux-256color` inside tmux. If a remote host does not know it, connect with
+`TERM=xterm-256color ssh <host>`.
 
 ## Save and restore sessions
 
