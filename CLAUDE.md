@@ -2,7 +2,7 @@
 
 ## Project
 Personal macOS dev environment config: zsh (Oh My Zsh + Starship), alacritty, ghostty,
-tmux, nvim, yabai, skhd, atuin. Live: files are symlinked into $HOME and ~/.config, so
+tmux, nvim, atuin. Live: files are symlinked into $HOME and ~/.config, so
 an edit takes effect in the next shell.
 
 Note: README.md documents `./install.sh`, but that file is missing from the repo root.

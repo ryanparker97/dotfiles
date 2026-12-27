@@ -17,7 +17,7 @@ export ZSH_CONFIG_ROOT ZSH STARSHIP_CONFIG
 : ${COLORTERM:=truecolor}
 export EDITOR VISUAL COLORTERM
 
-# Non-login children (skhd's `zsh -c`, tmux panes, IDE terminals) never read
+# Non-login children (`zsh -c`, tmux panes, IDE terminals) never read
 # zprofile, so add the tool dirs here. Homebrew goes ahead of the system dirs
 # only (macOS's /usr/bin/python3 is 3.9, too old for Mason's python tools), so
 # a caller's venv/shims earlier in PATH keep priority. No system dir: append.
