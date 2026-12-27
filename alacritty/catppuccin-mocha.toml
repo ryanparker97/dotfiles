@@ -1,12 +1,13 @@
-# Catppuccin Mocha
+# Catppuccin Mocha, brightened to stay readable at window opacity 0.6 or lower:
+# white text, lighter greys and accents. The background is the original.
 [colors]
 draw_bold_text_with_bright_colors = false
 
 [colors.primary]
 background = "#1e1e2e"
-foreground = "#cdd6f4"
-dim_foreground = "#7f849c"
-bright_foreground = "#cdd6f4"
+foreground = "#ffffff"
+dim_foreground = "#d3d8ea"
+bright_foreground = "#ffffff"
 
 [colors.cursor]
 text = "#1e1e2e"
@@ -42,20 +43,21 @@ background = "#a6adc8"
 
 [colors.normal]
 black = "#45475a"
-red = "#f38ba8"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-blue = "#89b4fa"
-magenta = "#f5c2e7"
-cyan = "#94e2d5"
-white = "#bac2de"
+red = "#ffc4d3"
+green = "#b9f5b3"
+yellow = "#ffedb8"
+blue = "#c6dcff"
+magenta = "#ffd6f3"
+cyan = "#aef5e8"
+white = "#e6e9f5"
 
 [colors.bright]
-black = "#585b70"
-red = "#f38ba8"
-green = "#a6e3a1"
-yellow = "#f9e2af"
-blue = "#89b4fa"
-magenta = "#f5c2e7"
-cyan = "#94e2d5"
-white = "#a6adc8"
+# Bright black is the grey used for comments, hints and shell suggestions.
+black = "#d3d8ea"
+red = "#ffc4d3"
+green = "#b9f5b3"
+yellow = "#ffedb8"
+blue = "#c6dcff"
+magenta = "#ffd6f3"
+cyan = "#aef5e8"
+white = "#ffffff"
